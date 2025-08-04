@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ADHD Planner - Welcome & Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --blue: #0033A0;
+            --teal: #00A7B5;
+            --teal-dark: #008090;
+            --white: #fff;
+        }
+        body {
+            background: var(--white);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--blue);
+            min-height: 100vh;
+            position: relative;
+        }
+        .bg-blur {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            background: url('images (6).jpeg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(1.5px) brightness(0.97);
+        }
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255,255,255,0.35);
+            z-index: 1;
+        }
+        .topnav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--blue);
+            padding: 0 24px;
+            height: 60px;
+            position: relative;
+            z-index: 3;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--teal);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+        .navlinks {
+            display: flex;
+            gap: 32px;
+        }
+        .navlinks a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 8px 0;
+        }
+        .navlinks a.active,
+        .navlinks a:focus {
+            border-bottom: 2px solid var(--teal);
+            color: var(--teal);
+        }
+        .navlinks a:hover {
+            color: var(--teal);
+        }
+        .login-btn {
+            background: var(--teal);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 22px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .login-btn:hover {
+            background: var(--teal-dark);
+        }
+        .welcome-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%);
+            min-width: 320px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 4;
+            min-height: 60vh;
+        }
+        .hero-heading {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 2.5rem;
+            color: #0033A0;
+            font-weight: bold;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px #fff, 0 1px 2px #00A7B5;
+        }
+        .hero-subtext {
+            font-size: 1.15rem;
+            color: #007080;
+            margin-bottom: 28px;
+            font-family: cursive, 'Segoe Script', 'Comic Sans MS', sans-serif;
+            font-weight: 600;
+            text-shadow: 0 2px 8px #fff;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+        .btn-solid {
+            background: #00A7B5;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-solid:hover {
+            background: #008090;
+        }
+        /* About Page Styles */
+        #aboutPage {
+            display: none;
+            background: #fff;
+            min-height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            z-index: 30;
+        }
+        .about-main {
+            max-width: 900px;
+            margin: 48px auto;
+            padding: 32px 24px;
+            display: flex;
+            gap: 36px;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(0, 51, 160, 0.08);
+            background: #fff;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .about-heading {
+            color: #0033A0;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+        .about-section-heading {
+            color: #0033A0;
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+        .about-benefits {
+            list-style: disc inside;
+            color: #00A7B5;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            padding-left: 0;
+        }
+        .about-benefits li {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        /* Planner Page */
+        #plannerPage {
+            display: none;
+            background: #fff;
+            min-height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            z-index: 20;
+        }
+        .planner-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+        .planner-tab-btn {
+            background: #00A7B5;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 22px;
+            font-size: 1.08rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,167,181,0.08);
+            transition: background 0.2s;
+            outline: none;
+        }
+        .planner-tab-btn:hover, .planner-tab-btn.active {
+            background: #008090;
+        }
+        #calendarGrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            width: 100%;
+        }
+        @media (max-width: 900px) {
+            #calendarGrid {
+                grid-template-columns:repeat(2,1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            #calendarGrid {
+                grid-template-columns:1fr;
+            }
+        }
+        .calendar-month-box {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,51,160,0.07);
+            padding: 18px 10px 12px 10px;
+            margin-bottom: 0;
+            min-width: 0;
+            overflow-x: auto;
+            border: 1px solid #eee;
+        }
+        .calendar-month-title {
+            color: #0033A0;
+            font-size: 1.15rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.98rem;
+            margin-bottom: 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .calendar-table th {
+            color: #0033A0;
+            background: #e0f7fa;
+            font-weight: bold;
+            padding: 2px 0;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            border-bottom: 1px solid #eee;
+        }
+        .calendar-table td {
+            text-align: center;
+            padding: 2px 0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            border: 1px solid #f0f0f0;
+        }
+        .calendar-table .sunday {
+            background: #00A7B5;
+            color: #fff;
+            font-weight: bold;
+        }
+        .goal-item {
+            background: #e0f7fa;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,167,181,0.08);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+        }
+        .goal-title {
+            color: #0033A0;
+            font-size: 1.08rem;
+            font-weight: bold;
+        }
+        .goal-desc {
+            color: #008090;
+            font-size: 0.98rem;
+        }
+        .goal-actions {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+        }
+        .goal-actions button {
+            background: #00A7B5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .goal-actions button:hover {
+            background: #008090;
+        }
+        .back-btn {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: #00A7B5;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 7px 16px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(0,167,181,0.08);
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: #008090;
+        }
+        #welcomePage .back-btn { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="bg-blur"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="topnav">
+        <div class="logo">LOGO</div>
+        <div class="navlinks">
+            <a href="#" id="navWelcome">Home</a>
+            <a href="#" id="navAbout">About</a>
+            <a href="#" id="navPlanner">Planner</a>
+            <a href="#" id="navContact">Contact</a>
+        </div>
+        <div style="display: flex; gap: 6px;">
+            <button class="login-btn" id="signupNavBtn" style="background:var(--teal-dark);">Sign Up</button>
+            <button class="login-btn" id="loginNavBtn">Login</button>
+        </div>
+    </div>
+
+    <div class="welcome-center" id="welcomePage" style="display:flex;">
+        <h1 class="hero-heading">WELCOME TO YOUR ADHD PLANNER</h1>
+        <div class="hero-subtext">
+            Your journey starts here. Every small step counts!
+        </div>
+        <div class="hero-btns">
+            <button class="btn-solid" id="startBtn">Start Planning</button>
+        </div>
+    </div>
+
+    <!-- START About Page -->
+    <div id="aboutPage" style="display:none; position:relative;">
+        <button class="back-btn" id="aboutBackBtn" type="button">&larr; Back</button>
+        <div class="about-main">
+            <h2 class="about-heading">About This ADHD Planner</h2>
+            <p>This ADHD Planner was created as a solo project during Vibecoding Week, with the goal of supporting employees who may benefit from structured, distraction free planning tools. It is designed to help individuals manage their time, tasks, and routines more effectively—especially those who experience challenges related to focus and organization.</p>
+            <h2 class="about-section-heading">What This Planner Offers</h2>
+            <ul class="about-benefits">
+                <li>A clean, user-friendly interface with minimal distractions</li>
+                <li>Daily task lists and planning tools</li>
+                <li>Motivational messages to encourage progress</li>
+                <li>A focus on simplicity, accessibility, and ease of use</li>
+                <li>Your goals</li>
+                <li>Action Plan</li>
+                <li>Monthly planning</li>
+                <li>Monthly Review</li>
+                <li>Gratitude</li>
+                <li>Weekly Planning</li>
+                <li>Weekly Review</li>
+            </ul>
+            <p>This tool is not a medical solution, but a supportive resource built with empathy and inclusivity in mind. It reflects a personal commitment to mental wellness, neurodiversity, and innovation within our workplace.</p>
+        </div>
+    </div>
+    <!-- END About Page -->
+
+    <!-- START Planner Page -->
+    <div id="plannerPage" style="display:none; background:#fff; min-height:100vh; position:absolute; top:0; left:0; width:100vw; z-index:20;">
+        <button class="back-btn" id="plannerBackBtn" type="button">&larr; Back</button>
+        <div style="max-width:900px; margin:0 auto; padding:32px 16px;">
+            <h2 style="color:#0033A0; font-size:2rem; font-weight:bold; margin-bottom:24px;">Planner</h2>
+            <div class="planner-tabs">
+                <button id="plannerTabCalendar" class="planner-tab-btn active" type="button">2025 Calendar</button>
+                <button id="plannerTabGoals" class="planner-tab-btn" type="button">Goals</button>
+                <button id="plannerTabDaily" class="planner-tab-btn" type="button">Daily Planner</button>
+                <button id="plannerTabWeekly" class="planner-tab-btn" type="button">Weekly Review</button>
+            </div>
+            <!-- START 2025 Calendar Tab -->
+            <div id="calendarTab" class="planner-tab" style="background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:24px; min-height:320px;">
+                <h3 style="color:#0033A0; font-size:1.5rem; font-weight:bold; margin-bottom:18px; text-align:center;">2025 Calendar</h3>
+                <div id="calendarGrid"></div>
+            </div>
+            <!-- END 2025 Calendar Tab -->
+            <!-- START Goals Tab -->
+            <div id="goalsTab" class="planner-tab" style="display:none; background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:24px; min-height:320px;">
+                <h3 style="color:#0033A0; font-size:1.5rem; font-weight:bold; margin-bottom:18px; text-align:center;">Your Goals</h3>
+                <form id="goalsForm" style="margin-bottom:24px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:16px;">
+                        <input type="text" id="goalTitle" placeholder="Goal Title" style="flex:2; min-width:160px; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;">
+                        <input type="text" id="goalDesc" placeholder="Short Description (optional)" style="flex:3; min-width:180px; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;">
+                        <button type="submit" class="planner-tab-btn" style="padding:10px 18px;">Add Goal</button>
+                    </div>
+                </form>
+                <div id="goalsList" style="margin-top:12px;">
+                    <!-- Goals will be injected by JS -->
+                </div>
+            </div>
+            <!-- END Goals Tab -->
+
+            <!-- START Daily Planner Tab -->
+            <div id="dailyPlannerTab" class="planner-tab" style="display:none; background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:24px; min-height:320px;">
+                <h3 style="color:#0033A0;">To‑Do List</h3>
+                <form id="todoInputForm" style="display:flex; gap:10px; margin-bottom:10px;">
+                    <input type="text" id="newTaskInput" placeholder="Add a new task"
+                        style="flex:1; padding:8px; border:1px solid #00A7B5; border-radius:6px;">
+                    <button id="addTaskBtn" type="submit"
+                        style="background:#00A7B5; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer;">
+                        Add Task
+                    </button>
+                </form>
+                <div id="dailyTaskList"></div>
+            </div>
+            <!-- END Daily Planner Tab -->
+
+            <!-- START Weekly Review Tab -->
+            <div id="weeklyReviewTab" class="planner-tab" style="display:none; background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:24px; min-height:320px;">
+                <h3 style="color:#0033A0; font-size:1.5rem; font-weight:bold; margin-bottom:18px; text-align:center;">Weekly Review</h3>
+                <form id="weeklyReviewForm" autocomplete="off">
+                    <div style="margin-bottom:18px;">
+                        <label style="color:#0033A0; font-weight:bold;">Things That Went Well</label>
+                        <input type="text" id="well1" placeholder="Thing 1" style="width:100%; margin-bottom:8px; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;">
+                        <input type="text" id="well2" placeholder="Thing 2" style="width:100%; margin-bottom:8px; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;">
+                        <input type="text" id="well3" placeholder="Thing 3" style="width:100%; margin-bottom:8px; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;">
+                    </div>
+                    <div style="margin-bottom:18px;">
+                        <textarea id="improve" placeholder="1 Thing to Improve" rows="2" style="width:100%; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;"></textarea>
+                    </div>
+                    <div style="margin-bottom:18px;">
+                        <textarea id="actionPlan" placeholder="Action Plan for Improvement" rows="2" style="width:100%; padding:10px; border-radius:8px; border:1px solid #00A7B5; font-size:1rem;"></textarea>
+                    </div>
+                </form>
+            </div>
+            <!-- END Weekly Review Tab -->
+        </div>
+    </div>
+    <!-- END Planner Page -->
+
+    <!-- START Contact Page -->
+    <div id="contactPage" style="display:none; background:#fff; min-height:100vh; position:absolute; top:0; left:0; width:100vw; z-index:20;">
+        <button class="back-btn" id="contactBackBtn" type="button">&larr; Back</button>
+        <div style="max-width:600px; margin:60px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:32px 24px;">
+            <h2 style="color:#0033A0; font-size:2rem; font-weight:bold; margin-bottom:24px;">Contact</h2>
+            <p style="font-size:1.1rem;">For questions or feedback, please contact us at <a href="mailto:support@example.com" style="color:#00A7B5;">support@example.com</a>.</p>
+        </div>
+    </div>
+    <!-- END Contact Page -->
+
+    <!-- START Signup Page -->
+    <div id="signupPage" style="display:none; background:#fff; min-height:100vh; position:absolute; top:0; left:0; width:100vw; z-index:30;">
+        <button class="back-btn" id="signupBackBtn" type="button">&larr; Back</button>
+        <form id="signupForm" style="max-width:340px; margin:60px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:32px 24px; display:flex; flex-direction:column; gap:18px;">
+            <h2 style="color:#0033A0; text-align:center; font-size:1.5rem; font-weight:bold;">Sign Up</h2>
+            <input type="text" id="signupName" placeholder="Full Name" required style="padding:12px; border-radius:8px; border:1px solid #e0e0e0; font-size:1rem; box-shadow:0 2px 8px rgba(0,51,160,0.04);">
+            <input type="email" id="signupEmail" placeholder="Email" required style="padding:12px; border-radius:8px; border:1px solid #e0e0e0; font-size:1rem; box-shadow:0 2px 8px rgba(0,51,160,0.04);">
+            <input type="password" id="signupPassword" placeholder="Password" required style="padding:12px; border-radius:8px; border:1px solid #e0e0e0; font-size:1rem; box-shadow:0 2px 8px rgba(0,51,160,0.04);">
+            <button type="submit" style="background:#00A7B5; color:#fff; border:none; border-radius:8px; padding:12px; font-size:1.08rem; font-weight:bold; box-shadow:0 2px 8px rgba(0,167,181,0.08); cursor:pointer; transition:background 0.2s;">Create Account</button>
+            <div id="signupError" style="color:#c00; text-align:center; font-size:1rem; display:none;"></div>
+        </form>
+    </div>
+    <!-- END Signup Page -->
+
+    <!-- START Login Page -->
+    <div id="loginPage" style="display:none; background:#fff; min-height:100vh; position:absolute; top:0; left:0; width:100vw; z-index:30;">
+        <button class="back-btn" id="loginBackBtn" type="button">&larr; Back</button>
+        <form id="loginForm" style="max-width:340px; margin:60px auto 0 auto; background:#fff; border-radius:18px; box-shadow:0 4px 16px rgba(0,51,160,0.08); padding:32px 24px; display:flex; flex-direction:column; gap:18px;">
+            <h2 style="color:#0033A0; text-align:center; font-size:1.5rem; font-weight:bold;">Log In</h2>
+            <input type="email" id="loginEmail" placeholder="Email" required style="padding:12px; border-radius:8px; border:1px solid #e0e0e0; font-size:1rem; box-shadow:0 2px 8px rgba(0,51,160,0.04);">
+            <input type="password" id="loginPassword" placeholder="Password" required style="padding:12px; border-radius:8px; border:1px solid #e0e0e0; font-size:1rem; box-shadow:0 2px 8px rgba(0,51,160,0.04);">
+            <label style="display:flex; align-items:center; gap:8px; margin-bottom:0; font-size:1rem;">
+                <input type="checkbox" id="rememberMe" style="accent-color:#00A7B5; width:18px; height:18px; margin:0;">
+                Remember Me
+            </label>
+            <button type="submit" style="background:#00A7B5; color:#fff; border:none; border-radius:8px; padding:12px; font-size:1.08rem; font-weight:bold; box-shadow:0 2px 8px rgba(0,167,181,0.08); cursor:pointer; transition:background 0.2s;">Log In</button>
+            <div id="loginError" style="color:#c00; text-align:center; font-size:1rem; display:none;"></div>
+        </form>
+    </div>
+    <!-- END Login Page -->
+
+    <script>
+// --- Main App Logic ---
+document.addEventListener('DOMContentLoaded', function () {
+    // --- Navigation ---
+    let previousPage = 'welcomePage';
+
+    function setActiveNav(idx) {
+        document.querySelectorAll('.navlinks a').forEach(function(tab, i) {
+            tab.classList.toggle('active', i === idx);
+        });
+    }
+
+    function showPage(pageId) {
+        // Store previous page before switching
+        if (pageId !== previousPage) {
+            let visible = Array.from(document.querySelectorAll('body > div, body > .welcome-center, body > main > div'))
+                .find(div => div.style.display !== 'none' && div.id && div.id !== pageId);
+            previousPage = visible ? visible.id : previousPage;
+        }
+        [
+            'welcomePage', 'aboutPage', 'plannerPage', 'contactPage',
+            'signupPage', 'loginPage'
+        ].forEach(id => {
+            let el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        let showEl = document.getElementById(pageId);
+        if (showEl) showEl.style.display = (pageId === 'welcomePage') ? 'flex' : 'block';
+
+        // Show/hide logout button
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.style.display = (pageId === 'plannerPage') ? 'inline-block' : 'none';
+        }
+    }
+
+    // --- Nav bar event listeners ---
+    document.getElementById('navWelcome').onclick = function(e) {
+        e.preventDefault();
+        setActiveNav(0);
+        showPage('welcomePage');
+    };
+    document.getElementById('navAbout').onclick = function(e) {
+        e.preventDefault();
+        setActiveNav(1);
+        showPage('aboutPage');
+    };
+    document.getElementById('navPlanner').onclick = function(e) {
+        e.preventDefault();
+        setActiveNav(2);
+        showPage('plannerPage');
+        showPlannerTab('calendar'); // Always show calendar by default
+    };
+    document.getElementById('navContact').onclick = function(e) {
+        e.preventDefault();
+        setActiveNav(3);
+        showPage('contactPage');
+    };
+
+    // --- Top right Sign Up & Login buttons ---
+    document.getElementById('signupNavBtn').onclick = function(e) {
+        e.preventDefault();
+        showPage('signupPage');
+    };
+    document.getElementById('loginNavBtn').onclick = function(e) {
+        e.preventDefault();
+        showPage('loginPage');
+    };
+
+    // --- Start Planning button logic ---
+    document.getElementById('startBtn').onclick = function() {
+        if (!localStorage.getItem('userRegistered')) {
+            showPage('signupPage');
+        } else {
+            showPage('loginPage');
+        }
+    };
+
+    // --- Back Button ---
+    [
+        'aboutBackBtn', 'plannerBackBtn', 'contactBackBtn',
+        'signupBackBtn', 'loginBackBtn'
+    ].forEach(function(id) {
+        let btn = document.getElementById(id);
+        if (btn) {
+            btn.onclick = function() {
+                if (previousPage === 'loginPage' || previousPage === 'signupPage') {
+                    showPage('welcomePage');
+                } else {
+                    showPage(previousPage);
+                }
+            };
+        }
+    });
+
+    // --- Logout Button ---
+    if (!document.getElementById('logoutBtn')) {
+        let logoutBtn = document.createElement('button');
+        logoutBtn.id = 'logoutBtn';
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.className = 'login-btn';
+        logoutBtn.style.display = 'none';
+        logoutBtn.style.marginLeft = '12px';
+        document.querySelector('.topnav > div:last-child').appendChild(logoutBtn);
+    }
+    document.getElementById('logoutBtn').onclick = function() {
+        localStorage.removeItem('userLoggedIn');
+        setActiveNav(0);
+        showPage('welcomePage');
+    };
+
+    // --- Sign Up ---
+    document.getElementById('signupForm').onsubmit = function(e) {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value.trim();
+        const email = document.getElementById('signupEmail').value.trim();
+        const pass = document.getElementById('signupPassword').value.trim();
+        const errorDiv = document.getElementById('signupError');
+        errorDiv.style.display = 'none';
+        if (name && email && pass) {
+            // Save using the same keys as login checks
+            localStorage.setItem('userRegistered', 'true');
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPass', pass);
+            showPage('loginPage');
+        } else {
+            errorDiv.textContent = 'Please fill in all fields.';
+            errorDiv.style.display = 'block';
+        }
+    };
+
+    // --- Login ---
+    document.getElementById('loginForm').onsubmit = function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const pass = document.getElementById('loginPassword').value.trim();
+        const rememberMe = document.getElementById('rememberMe').checked;
+        const errorDiv = document.getElementById('loginError');
+        errorDiv.style.display = 'none';
+
+        // Compare email case-insensitive, password case-sensitive
+        const storedEmail = (localStorage.getItem('userEmail') || '').trim().toLowerCase();
+        const storedPass = (localStorage.getItem('userPass') || '').trim();
+
+        if (email === storedEmail && pass === storedPass) {
+            if (rememberMe) {
+                localStorage.setItem('userLoggedIn', 'true');
+            } else {
+                localStorage.removeItem('userLoggedIn');
+            }
+            setActiveNav(2);
+            showPage('plannerPage');
+            showPlannerTab('calendar');
+        } else {
+            alert('Invalid email or password.');
+        }
+    };
+
+    // --- Auto-login if Remember Me is set ---
+    if (localStorage.getItem('userRegistered') && localStorage.getItem('userLoggedIn')) {
+        setActiveNav(2);
+        showPage('plannerPage');
+        showPlannerTab('calendar');
+    } else {
+        setActiveNav(0);
+        showPage('welcomePage');
+    }
+
+    // --- Planner Tabs ---
+    function showPlannerTab(tabName) {
+        // Hide all planner tabs
+        ['calendarTab', 'goalsTab', 'dailyPlannerTab', 'weeklyReviewTab'].forEach(id => {
+            let el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        // Remove .active from all tab buttons
+        ['plannerTabCalendar', 'plannerTabGoals', 'plannerTabDaily', 'plannerTabWeekly'].forEach(id => {
+            let btn = document.getElementById(id);
+            if (btn) btn.classList.remove('active');
+        });
+
+        // Show correct tab and set .active
+        if (tabName === 'calendar') {
+            document.getElementById('calendarTab').style.display = 'block';
+            document.getElementById('plannerTabCalendar').classList.add('active');
+            render2025Calendar();
+        } else if (tabName === 'goals') {
+            document.getElementById('goalsTab').style.display = 'block';
+            document.getElementById('plannerTabGoals').classList.add('active');
+            renderGoals();
+        } else if (tabName === 'dailyPlanner') {
+            document.getElementById('dailyPlannerTab').style.display = 'block';
+            document.getElementById('plannerTabDaily').classList.add('active');
+            loadDailyPlanner();
+        } else if (tabName === 'weeklyReview') {
+            document.getElementById('weeklyReviewTab').style.display = 'block';
+            document.getElementById('plannerTabWeekly').classList.add('active');
+            loadWeeklyReview();
+        }
+    }
+    window.showPlannerTab = showPlannerTab;
+
+    document.getElementById('plannerTabCalendar').onclick = function() {
+        showPlannerTab('calendar');
+    };
+    document.getElementById('plannerTabGoals').onclick = function() {
+        showPlannerTab('goals');
+    };
+    document.getElementById('plannerTabDaily').onclick = function() {
+        showPlannerTab('dailyPlanner');
+    };
+    document.getElementById('plannerTabWeekly').onclick = function() {
+        showPlannerTab('weeklyReview');
+    };
+
+    // --- Goals logic ---
+    function getGoals() {
+        try { return JSON.parse(localStorage.getItem('plannerGoals')) || []; }
+        catch { return []; }
+    }
+    function saveGoals(goals) {
+        localStorage.setItem('plannerGoals', JSON.stringify(goals));
+    }
+    function renderGoals() {
+        const goals = getGoals();
+        let html = '';
+        if (goals.length === 0) {
+            html = `<div style="color:#008090; text-align:center; margin-top:24px;">No goals yet. Add your first goal above!</div>`;
+        } else {
+            goals.forEach((goal, idx) => {
+                html += `<div class="goal-item">
+                    <div class="goal-title">${goal.title}</div>
+                    ${goal.desc ? `<div class="goal-desc">${goal.desc}</div>` : ''}
+                    <div class="goal-actions">
+                        <button onclick="editGoal(${idx})">Edit</button>
+                        <button onclick="deleteGoal(${idx})">Delete</button>
+                    </div>
+                </div>`;
+            });
+        }
+        document.getElementById('goalsList').innerHTML = html;
+    }
+    window.renderGoals = renderGoals;
+
+    document.getElementById('goalsForm').onsubmit = function(e) {
+        e.preventDefault();
+        const title = document.getElementById('goalTitle').value.trim();
+        const desc = document.getElementById('goalDesc').value.trim();
+        if (!title) {
+            alert('Please enter a goal title.');
+            return;
+        }
+        const goals = getGoals();
+        goals.push({ title, desc });
+        saveGoals(goals);
+        document.getElementById('goalTitle').value = '';
+        document.getElementById('goalDesc').value = '';
+        renderGoals();
+    };
+    window.editGoal = function(idx) {
+        const goals = getGoals();
+        const goal = goals[idx];
+        document.getElementById('goalTitle').value = goal.title;
+        document.getElementById('goalDesc').value = goal.desc;
+        goals.splice(idx, 1);
+        saveGoals(goals);
+        renderGoals();
+    };
+    window.deleteGoal = function(idx) {
+        const goals = getGoals();
+        goals.splice(idx, 1);
+        saveGoals(goals);
+        renderGoals();
+    };
+
+    // --- Calendar logic ---
+    function render2025Calendar() {
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        const daysShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        let html = '';
+        for (let m = 0; m < 12; m++) {
+            html += `<div class="calendar-month-box">
+                <div class="calendar-month-title">${monthNames[m]}</div>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>${daysShort.map(d => `<th>${d}</th>`).join('')}</tr>
+                    </thead>
+                    <tbody>`;
+            let firstDay = new Date(2025, m, 1).getDay();
+            let daysInMonth = new Date(2025, m + 1, 0).getDate();
+            let day = 1;
+            for (let w = 0; w < 6; w++) {
+                let row = '<tr>';
+                for (let d = 0; d < 7; d++) {
+                    if (w === 0 && d < firstDay) {
+                        row += `<td></td>`;
+                    } else if (day > daysInMonth) {
+                        row += `<td></td>`;
+                    } else {
+                        let sundayClass = (d === 0) ? 'sunday' : '';
+                        row += `<td class="${sundayClass}">${day}</td>`;
+                        day++;
+                    }
+                }
+                row += '</tr>';
+                html += row;
+                if (day > daysInMonth) break;
+            }
+            html += `</tbody></table></div>`;
+        }
+        document.getElementById('calendarGrid').innerHTML = html;
+    }
+    window.render2025Calendar = render2025Calendar;
+
+    // --- Daily Planner logic ---
+    function getTodayKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function saveDailyPlanner() {
+        const key = 'dailyPlanner_' + getTodayKey();
+        const data = {
+            mainFocus: document.getElementById('mainFocus').value,
+            todos: Array.from(document.querySelectorAll('#todoList .todo-item')).map(item => ({
+                text: item.querySelector('span').textContent,
+                done: item.querySelector('input[type=checkbox]').checked
+            })),
+            highlight: document.getElementById('highlight').value,
+            learned: document.getElementById('learned').value,
+            gratitude: document.getElementById('gratitude').value
+        };
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+    function loadDailyPlanner() {
+        const key = 'dailyPlanner_' + getTodayKey();
+        let data = {};
+        try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+        document.getElementById('mainFocus').value = data.mainFocus || '';
+        document.getElementById('highlight').value = data.highlight || '';
+        document.getElementById('learned').value = data.learned || '';
+        document.getElementById('gratitude').value = data.gratitude || '';
+        // Render todos
+        const todoList = document.getElementById('todoList');
+        todoList.innerHTML = '';
+        (data.todos || []).forEach((todo, idx) => {
+            const div = document.createElement('div');
+            div.className = 'todo-item';
+            div.style.display = 'flex';
+            div.style.alignItems = 'center';
+            div.style.gap = '8px';
+            div.style.marginBottom = '6px';
+            div.innerHTML = `
+                <input type="checkbox" ${todo.done ? 'checked' : ''} style="accent-color:#00A7B5; width:18px; height:18px;">
+                <span style="flex:1;${todo.done?'text-decoration:line-through; color:#008090;':''}">${todo.text}</span>
+                <button type="button" class="planner-tab-btn" style="padding:2px 10px; font-size:0.95rem;" data-idx="${idx}">Delete</button>
+            `;
+            // Checkbox toggle
+            div.querySelector('input[type=checkbox]').onchange = function() {
+                saveDailyPlanner();
+                loadDailyPlanner();
+            };
+            // Delete button
+            div.querySelector('button').onclick = function() {
+                (data.todos||[]).splice(idx,1);
+                localStorage.setItem(key, JSON.stringify(data));
+                loadDailyPlanner();
+            };
+            todoList.appendChild(div);
+        });
+    }
+    // --- START Daily Planner To‑Do Logic ---
+    document.addEventListener('DOMContentLoaded', function () {
+        // If the tab doesn't exist, don't run
+        if (!document.getElementById('dailyPlannerTab')) return;
+
+        function getTodayKey() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        }
+
+        function saveDailyTasks(tasks) {
+            const key = 'dailyPlanner_' + getTodayKey();
+            let data = {};
+            try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+            data.tasks = tasks;
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function loadDailyTasks() {
+            const key = 'dailyPlanner_' + getTodayKey();
+            let data = {};
+            try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+            const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+            const list = document.getElementById('dailyTaskList');
+            list.innerHTML = '';
+            tasks.forEach((task, idx) => {
+                const row = document.createElement('div');
+                row.className = 'todo-item';
+                row.style.display = 'flex';
+                row.style.alignItems = 'center';
+                row.style.gap = '8px';
+                row.style.marginBottom = '8px';
+                row.style.background = '#e0f7fa';
+                row.style.borderRadius = '8px';
+                row.style.padding = '8px 10px';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = !!task.done;
+                checkbox.style.width = '18px';
+                checkbox.style.height = '18px';
+                checkbox.style.accentColor = '#00A7B5';
+
+                const span = document.createElement('span');
+                span.textContent = task.text;
+                span.style.flex = '1';
+                span.style.fontSize = '1rem';
+                span.style.color = task.done ? '#888' : '#0033A0';
+                span.style.textDecoration = task.done ? 'line-through' : 'none';
+                span.style.opacity = task.done ? '0.7' : '1';
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.innerHTML = '&times;';
+                delBtn.setAttribute('aria-label', 'Delete Task');
+                delBtn.className = 'planner-tab-btn';
+                delBtn.style.background = '#00A7B5';
+                delBtn.style.color = '#fff';
+                delBtn.style.borderRadius = '6px';
+                delBtn.style.padding = '2px 12px';
+                delBtn.style.fontSize = '1.1rem';
+                delBtn.style.fontWeight = 'bold';
+
+                // Checkbox toggle
+                checkbox.onchange = function() {
+                    tasks[idx].done = this.checked;
+                    saveDailyTasks(tasks);
+                    loadDailyTasks();
+                };
+                // Delete button
+                delBtn.onclick = function() {
+                    tasks.splice(idx,1);
+                    saveDailyTasks(tasks);
+                    loadDailyTasks();
+                };
+
+                row.appendChild(checkbox);
+                row.appendChild(span);
+                row.appendChild(delBtn);
+                list.appendChild(row);
+            });
+        }
+
+        document.getElementById('todoInputForm').onsubmit = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('newTaskInput');
+            const text = input.value.trim();
+            if (!text) return;
+            let tasks = [];
+            try { tasks = JSON.parse(localStorage.getItem(getTodayKey())) || []; } catch {}
+            tasks.push({text: text, done: false});
+            saveDailyTasks(tasks);
+            input.value = '';
+            loadDailyTasks();
+        };
+
+        document.getElementById('newTaskInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('addTaskBtn').click();
+            }
+        });
+
+        // Hook into loadDailyPlanner if it exists
+        if (window.loadDailyPlanner) {
+            const origLoadDailyPlanner = window.loadDailyPlanner;
+            window.loadDailyPlanner = function() {
+                origLoadDailyPlanner();
+                loadDailyTasks();
+            };
+        } else {
+            loadDailyTasks();
+        }
+    });
+    // --- END Daily Planner To‑Do Logic ---
+    // --- Weekly Review logic ---
+    function getWeekKey() {
+        const d = new Date();
+        // ISO week number
+        const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        const dayNum = date.getUTCDay() || 7;
+        date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(date.getUTCFullYear(),0,1));
+        const weekNum = Math.ceil((((date - yearStart) / 86400000) + 1)/7);
+        return 'weeklyReview_' + date.getUTCFullYear() + '_W' + weekNum;
+    }
+    function saveWeeklyReview() {
+        const key = getWeekKey();
+        const data = {
+            well1: document.getElementById('well1').value,
+            well2: document.getElementById('well2').value,
+            well3: document.getElementById('well3').value,
+            improve: document.getElementById('improve').value,
+            actionPlan: document.getElementById('actionPlan').value
+        };
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+    function loadWeeklyReview() {
+        const key = getWeekKey();
+        let data = {};
+        try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+        document.getElementById('well1').value = data.well1 || '';
+        document.getElementById('well2').value = data.well2 || '';
+        document.getElementById('well3').value = data.well3 || '';
+        document.getElementById('improve').value = data.improve || '';
+        document.getElementById('actionPlan').value = data.actionPlan || '';
+    }
+    // Auto-save on input/textarea change
+    ['well1','well2','well3','improve','actionPlan'].forEach(id=>{
+        document.getElementById(id).addEventListener('input', saveWeeklyReview);
+    });
+    document.getElementById('weeklyReviewForm').onsubmit = function(e) {
+        e.preventDefault();
+        saveWeeklyReview();
+    };
+});
+// --- START To‑Do List Logic ---
+document.addEventListener('DOMContentLoaded', function () {
+    // Only run if #dailyPlannerTab exists
+    var dailyTab = document.getElementById('dailyPlannerTab');
+    if (!dailyTab) return;
+
+    // Utility: get today's storage key
+    function getTodayKey() {
+        const d = new Date();
+        return 'dailyPlanner_' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    // Load all fields and todos from storage
+    function loadDailyPlanner() {
+        const key = getTodayKey();
+        let data = {};
+        try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+        // Load fields
+        if (document.getElementById('mainFocus')) document.getElementById('mainFocus').value = data.mainFocus || '';
+        if (document.getElementById('highlight')) document.getElementById('highlight').value = data.highlight || '';
+        if (document.getElementById('learned')) document.getElementById('learned').value = data.learned || '';
+        if (document.getElementById('gratitude')) document.getElementById('gratitude').value = data.gratitude || '';
+        // Render To-Do List
+        renderTodos(data.todos || []);
+    }
+
+    // Save all fields and todos to storage
+    function saveDailyPlanner(todosOverride) {
+        const key = getTodayKey();
+        let data = {};
+        try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+        if (document.getElementById('mainFocus')) data.mainFocus = document.getElementById('mainFocus').value;
+        if (document.getElementById('highlight')) data.highlight = document.getElementById('highlight').value;
+        if (document.getElementById('learned')) data.learned = document.getElementById('learned').value;
+        if (document.getElementById('gratitude')) data.gratitude = document.getElementById('gratitude').value;
+        // Save todos
+        if (Array.isArray(todosOverride)) {
+            data.todos = todosOverride;
+        } else if (document.getElementById('dailyTaskList')) {
+            // fallback: read from DOM if needed (not used here)
+        }
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    // Render To-Do List
+    function renderTodos(todos) {
+        const list = document.getElementById('dailyTaskList');
+        if (!list) return;
+        list.innerHTML = '';
+        todos.forEach(function(task, idx) {
+            const row = document.createElement('div');
+            row.className = 'todo-item';
+            row.style.display = 'flex';
+            row.style.alignItems = 'center';
+            row.style.gap = '8px';
+            row.style.marginBottom = '8px';
+            row.style.background = '#e0f7fa';
+            row.style.borderRadius = '8px';
+            row.style.padding = '8px 10px';
+
+            // Checkbox
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = !!task.done;
+            checkbox.style.width = '18px';
+            checkbox.style.height = '18px';
+            checkbox.style.accentColor = '#00A7B5';
+
+            // Task text
+            const span = document.createElement('span');
+            span.textContent = task.text;
+            span.style.flex = '1';
+            span.style.fontSize = '1rem';
+            span.style.color = task.done ? '#888' : '#0033A0';
+            span.style.textDecoration = task.done ? 'line-through' : 'none';
+            span.style.opacity = task.done ? '0.7' : '1';
+
+            // Delete button
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.innerHTML = '✕';
+            delBtn.setAttribute('aria-label', 'Delete Task');
+            delBtn.className = 'delete-btn planner-tab-btn';
+            delBtn.style.background = '#00A7B5';
+            delBtn.style.color = '#fff';
+            delBtn.style.borderRadius = '6px';
+            delBtn.style.padding = '2px 12px';
+            delBtn.style.fontSize = '1.1rem';
+            delBtn.style.fontWeight = 'bold';
+            delBtn.style.border = 'none';
+            delBtn.style.cursor = 'pointer';
+
+            // Checkbox toggle logic
+            checkbox.onchange = function() {
+                todos[idx].done = this.checked;
+                saveDailyPlanner(todos);
+                // Update only this row's style
+                span.style.textDecoration = this.checked ? 'line-through' : 'none';
+                span.style.color = this.checked ? '#888' : '#0033A0';
+                span.style.opacity = this.checked ? '0.7' : '1';
+            };
+
+            // Delete logic
+            delBtn.onclick = function() {
+                todos.splice(idx,1);
+                saveDailyPlanner(todos);
+                renderTodos(todos);
+            };
+
+            row.appendChild(checkbox);
+            row.appendChild(span);
+            row.appendChild(delBtn);
+            list.appendChild(row);
+        });
+    }
+
+    // Add new task
+    var todoForm = document.getElementById('todoInputForm');
+    if (todoForm) {
+        todoForm.onsubmit = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('newTaskInput');
+            const text = input.value.trim();
+            if (!text) return;
+            const key = getTodayKey();
+            let data = {};
+            try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+            if (!Array.isArray(data.todos)) data.todos = [];
+            data.todos.push({text: text, done: false});
+            localStorage.setItem(key, JSON.stringify(data));
+            input.value = '';
+            loadDailyPlanner();
+        };
+        document.getElementById('newTaskInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('addTaskBtn').click();
+            }
+        });
+    }
+
+    // Auto-save on input/textarea change for other fields
+    ['mainFocus','highlight','learned','gratitude'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', function() {
+            saveDailyPlanner();
+        });
+    });
+
+    // Hook into tab switching
+    window.loadDailyPlanner = loadDailyPlanner;
+
+    // Initial load if tab is visible
+    if (dailyTab.style.display !== 'none') {
+        loadDailyPlanner();
+    }
+});
+// --- END To‑Do List Logic ---
+</script>
+</body>
+</html>
